@@ -1,0 +1,426 @@
+/* ==========================================================
+   Mini-Projet Cinéma — style.css (partagé par les 3 pages)
+   Mobile-first : le style de base = mobile, puis @media (min-width)
+   ========================================================== */
+
+/* ---------- 1. Variables ---------- */
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface-2: #232736;
+  --text: #f2f3f7;
+  --text-muted: #a4a9bb;
+  --accent: #e50914;
+  --accent-hover: #ff2d38;
+  --radius: 12px;
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --gap: 1rem;
+  --max-width: 1200px;
+}
+
+/* ---------- 2. Reset / base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+/* Accessibilité : focus clavier bien visible */
+:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 3px;
+}
+
+/* Texte réservé aux lecteurs d'écran */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Respect des préférences de mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- 3. Layout commun ---------- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding: var(--gap);
+}
+
+main {
+  min-height: 70vh;
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+}
+
+.page-title {
+  margin: 1.5rem 0 1rem;
+  font-size: 1.6rem;
+}
+
+/* ---------- 4. En-tête + menu (index.html, présent sur toutes les pages) ---------- */
+.site-header {
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.site-header .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.nav-list {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.nav-list a:hover,
+.nav-list a[aria-current="page"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ---------- 5. Grille de films (index.html + search.html) ---------- */
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* mobile : 2 colonnes */
+  gap: var(--gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.movie-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.movie-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+.movie-card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: var(--surface-2); /* si l'affiche ne charge pas */
+}
+
+.movie-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+
+.movie-card__title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.movie-card__summary {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.movie-card__link {
+  margin-top: auto; /* colle le lien en bas de la carte */
+  align-self: flex-start;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.movie-card__link::after {
+  content: " →";
+}
+
+/* ---------- 6. Boutons ("Charger plus", etc.) ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.load-more {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+/* ---------- 7. Page de recherche (search.html) ---------- */
+.search-bar {
+  display: flex;
+  margin: 1rem 0 1.5rem;
+}
+
+.search-bar input[type="search"] {
+  flex: 1;
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  border: 2px solid var(--surface-2);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.1rem;
+  transition: border-color 0.2s;
+}
+
+.search-bar input[type="search"]::placeholder {
+  color: var(--text-muted);
+}
+
+.search-bar input[type="search"]:focus {
+  border-color: var(--accent);
+  outline: none; /* remplacé par la bordure rouge + ombre ci-dessous */
+  box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.35);
+}
+
+/* Messages : "Aucun résultat", "Chargement…", erreur */
+.search-status {
+  min-height: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.search-status.is-error {
+  color: #ff6b6b;
+}
+
+/* ---------- 8. Fiche d'un film (movie.html) ---------- */
+.movie-detail {
+  display: flex;
+  flex-direction: column; /* mobile : affiche au-dessus du texte */
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.movie-detail__poster {
+  width: 100%;
+  max-width: 320px;
+  margin-inline: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.movie-detail__info h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.8rem;
+}
+
+.movie-detail__plot {
+  margin: 1rem 0;
+  max-width: 65ch; /* largeur de lecture confortable */
+}
+
+/* Genres sous forme de "pastilles" */
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0.5rem 0 1rem;
+  padding: 0;
+}
+
+.genres li {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 0.85rem;
+}
+
+/* Liste d'infos : acteurs, date DVD, notes… */
+.movie-meta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.movie-meta dt {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.movie-meta dd {
+  margin: 0;
+}
+
+.rating {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  background: #f5c518;
+  color: #000;
+  font-weight: 700;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+/* ---------- 9. Pied de page ---------- */
+.site-footer {
+  margin-top: 2rem;
+  padding: 1.5rem var(--gap);
+  background: var(--surface);
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================
+   Tablette : à partir de 600px
+   ========================================================== */
+@media (min-width: 600px) {
+  .movies-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .site-header .container {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .movie-meta {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ==========================================================
+   Desktop : à partir de 900px
+   ========================================================== */
+@media (min-width: 900px) {
+  .page-title {
+    font-size: 2.2rem;
+  }
+
+  .movies-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .movie-detail {
+    flex-direction: row; /* affiche à gauche, texte à droite */
+    align-items: flex-start;
+    gap: 2.5rem;
+  }
+
+  .movie-detail__poster {
+    flex: 0 0 320px;
+    margin: 0;
+  }
+
+  .movie-detail__info h1 {
+    font-size: 2.4rem;
+  }
+
+  .search-bar {
+    max-width: 700px;
+    margin-inline: auto;
+  }
+}
+
+/* ==========================================================
+   Grand écran : à partir de 1200px
+   ========================================================== */
+@media (min-width: 1200px) {
+  .movies-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
