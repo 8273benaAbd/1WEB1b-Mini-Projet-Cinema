@@ -31,6 +31,7 @@ input.addEventListener("input", () => {
 loadMoreButton.addEventListener("click", () => fetchPage(currentPage + 1));
 
 function reset() {
+  requestId++;
   grid.replaceChildren();
   loadMoreButton.hidden = true;
   displayed = 0;

@@ -1,7 +1,6 @@
-// components.js : construit la carte d'un film (utilisée par index et search)
+// carte.js : construit la carte d'un film (utilisée par index et search)
 
 // Image de remplacement si l'affiche n'existe pas ("N/A" dans OMDb)
-// Ajustez le chemin selon l'emplacement de votre fichier JS par rapport au dossier display
 export const NO_POSTER = "display/not_found.png"; 
 
 export function getPoster(movie) {
@@ -24,7 +23,7 @@ export function createMovieCard(movie) {
   const body = document.createElement("div");
   body.className = "movie-card__body";
 
-  const title = document.createElement("h3");
+  const title = document.createElement("h2");
   title.className = "movie-card__title";
   title.textContent = movie.Title; // textContent = pas d'injection de HTML
 
