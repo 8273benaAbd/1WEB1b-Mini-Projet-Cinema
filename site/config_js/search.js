@@ -4,7 +4,7 @@ import { createMovieCard } from "./carte.js";
 
 const form = document.querySelector("#search-form");
 const input = document.querySelector("#search-input");
-const grid = document.querySelector("#movies-grid");
+const grid = document.querySelector("#moviesgrille");
 const status = document.querySelector("#status");
 const loadMoreButton = document.querySelector("#load-more");
 

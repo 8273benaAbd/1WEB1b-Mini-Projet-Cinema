@@ -1,45 +1,41 @@
-lien github : https://github.com/8273benaAbd/1WEB1b-Mini-Projet-Cinema.git
-## explication
-Ce projet est un site web permettant aux clients de visualiser (rechercher, voir les horaires, disponibilité (places), la distribution, la filmographie des acteurs, resumé/synthèse) les films disponibles au cinéma d'un petit village réel (78660 Ablis).
+# Mini-Projet Cinéma (1WEB1b)
 
-j'ai utiliser l'extension Live Server de VS CODE pour que le site tourne depuis une adresse ip local sur mon réseau wifi durant le développement du site.
-On peut cependant aussi utiliser Node.js et npm mais il faut les installer sur son PC (voir ## prérequis). Le fichier package.json de mon projet déclare le programme serve comme dépendance et définit le script npm start. Quand je lance npm start, serve démarre un serveur HTTP local qui envoie mes fichiers HTML, CSS et JS au navigateur à chaque requête.
+Dépôt GitHub : https://github.com/8273benaAbd/1WEB1b-Mini-Projet-Cinema.git
 
-Le site nécessite un serveur HTTP pour fonctionner (les requêtes fetch et les modules JS ne marchent pas en ouvrant directement le fichier HTML) et accéder au pages.
+## Explication
+Ce projet est un site web permettant aux clients du cinéma d'un petit village (78660 Ablis) de consulter des films : films tendances, recherche, résumé, genre, acteurs, note IMDb et date de sortie DVD.
 
-Les données viennent de l'API OMDb. La clé API est déjà renseignée dans `site/js/api.js` (constante `API_KEY`).
+Pendant le développement, j'ai utilisé l'extension Live Server de VS Code pour accéder au site depuis une adresse IP locale sur mon réseau Wi-Fi. On peut aussi utiliser Node.js et npm. Le fichier `package.json` déclare `serve` comme dépendance et définit le script `npm start`, qui lance un serveur HTTP local.
+
+Un serveur HTTP est nécessaire : les modules JS ne fonctionnent pas en ouvrant directement le fichier HTML.
+
+Les données viennent de l'API OMDb. La clé est renseignée dans `site/config_js/api.js` (constante `API_KEY`).
 
 ## Prérequis
-  1. Un navigateur récent
-  2. Node.js (https://nodejs.org), npm est inclus
-  
-## Avec npm
+1. Un navigateur récent
+2. Node.js (https://nodejs.org), npm est inclus
+
+## Lancement avec npm
 Dans un terminal, à la racine du projet :
 1. `npm install`
 2. `npm start`
-3. Ouvrir l'adresse affichée dans le terminal (en général http://localhost:3000)
+3. Ouvrir l'adresse affichée (en général http://localhost:3000)
 
-Le script `npm start` lance `serve`, qui envoie les fichiers du dossier
-`site/` au navigateur.
+## Lancement avec Live Server (VS Code)
+Clic droit sur `site/index.html`, puis « Open with Live Server ». Cette méthode permet aussi de tester sur un téléphone connecté au même Wi-Fi.
 
-## Avec Live Server (VS Code)
-Clic droit sur `site/index.html`, puis « Open with Live Server ».
-C'est la méthode utilisée pendant le développement : elle permet aussi de tester sur un téléphone connecté au même réseau Wi-Fi.
+## Structure du projet
+- `README.md`
+- `package.json`
+- `site/`
+  - `index.html`, `search.html`, `movie.html`
+  - `display/` : `style.css` et images
+  - `config_js/`
+    - `api.js` : clé API et requêtes OMDb
+    - `carte.js` : carte d'un film (affiche, titre, résumé, lien)
+    - `index.js`, `search.js`, `movie.js` : un script par page
 
-## diagrame du projet
+## Guide du site
+L'accueil est la première page affichée. L'icône loupe en haut à gauche permet de chercher un film.
 
-- README.md
-- .git 
-- package.json           
--  site/
-       - index.html
-       - search.html
-       - movie.html
-       - css/
-            - style.css (commun : menu, cartes, boutons responsive)
-       - js/
-            - api.js (p: clé API + fonctions fetch OMDb)
-            - carte.js (p: carte du film (affiche, titre, lien api, avis du film))
-            - index.js
-            - search.js
-            - movie.js
+Pour demander un film au cinéma, utilisez le téléphone ou le mail en bas du site (coordonnées de la mairie d'Ablis). Je compte développer par la suite une base de données avec Express pour recueillir ces demandes ; ce n'était pas demandé ici.

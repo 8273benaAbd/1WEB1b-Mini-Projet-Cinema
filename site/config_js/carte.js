@@ -30,7 +30,7 @@ export function createMovieCard(movie) {
 
   body.append(title);
 
-  // Résumé (bonus) : seulement si on l'a (cas de la page d'accueil)
+
   if (movie.Plot && movie.Plot !== "N/A") {
     const summary = document.createElement("p");
     summary.className = "movie-card__summary";

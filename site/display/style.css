@@ -129,7 +129,7 @@ h2 {
 }
 
 /* ---------- 5. Grille de films (index.html + search.html) ---------- */
-.movies-grid {
+.moviesgrille {
   display: grid;
   grid-template-columns: repeat(2, 1fr); /* mobile : 2 colonnes */
   gap: var(--gap);
@@ -420,7 +420,7 @@ a.sr-only:focus {
    Tablette : à partir de 600px
    ========================================================== */
 @media (min-width: 600px) {
-  .movies-grid {
+  .moviesgrille {
     grid-template-columns: repeat(3, 1fr);
   }
 
@@ -437,7 +437,7 @@ a.sr-only:focus {
     font-size: 2.2rem;
   }
 
-  .movies-grid {
+  .moviesgrille {
     grid-template-columns: repeat(4, 1fr);
     gap: 1.5rem;
   }
@@ -467,7 +467,7 @@ a.sr-only:focus {
    Grand écran : à partir de 1200px
    ========================================================== */
 @media (min-width: 1200px) {
-  .movies-grid {
+  .moviesgrille {
     grid-template-columns: repeat(5, 1fr);
   }
 }

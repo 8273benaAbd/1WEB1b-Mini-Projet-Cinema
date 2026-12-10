@@ -20,7 +20,7 @@ const TRENDING_TITLES = [
 ];
 
 const PER_LOAD = 6;
-const grid = document.querySelector("#movies-grid");
+const grid = document.querySelector("#moviesgrille");
 const loadMoreButton = document.querySelector("#load-more");
 const status = document.querySelector("#status");
 
