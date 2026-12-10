@@ -12,11 +12,11 @@ const TRENDING_TITLES = [
   "Fight Club",
   "28 days later",
   "Pacific rim",
-  "interstellar",
-  "sunshine",
-  "superman",
+  "Tenet",
+  "dawn of the dead",
+  "man of steel",
   "the dark knight",
-  "Iron Man 3"
+  "final destination 3"
 ];
 
 const PER_LOAD = 6;
