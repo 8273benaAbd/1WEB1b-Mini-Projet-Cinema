@@ -6,12 +6,12 @@
 /* ---------- 1. Variables ---------- */
 :root {
   --bg: #0f1117;
-  --surface: #1a1d27;
-  --surface-2: #232736;
-  --text: #f2f3f7;
+  --surface: #0c0c0c;
+  --surface-2: #1a1818;
+  --text: #0738fc;
   --text-muted: #a4a9bb;
-  --accent: #e50914;
-  --accent-hover: #ff2d38;
+  --accent: #ffffff4f;
+  --accent-hover: #0800ff;
   --radius: 12px;
   --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   --gap: 1rem;
@@ -89,13 +89,21 @@ h2 {
 }
 
 .page-title {
+	color: #044774;
+	padding: 8px 0px 4px 2px;
   margin: 1.5rem 0 1rem;
   font-size: 1.6rem;
 }
 
 /* ---------- 4. En-tête + menu (index.html, présent sur toutes les pages) ---------- */
 .site-header {
-  background: var(--surface);
+  background: linear-gradient(145deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.18) 42%, rgba(255, 255, 255, 0.1152) 100%);
+  backdrop-filter: blur(3px) saturate(150%) brightness(50%);
+  -webkit-backdrop-filter: blur(3px) saturate(150%) brightness(50%);
+  border-radius: 26px;
+  border: 1px solid rgba(6, 6, 7, 0.3);
+  box-shadow: 0 20px 40px -16px rgba(8, 7, 7, 0.18);
+  overflow: hidden;
   box-shadow: var(--shadow);
   position: sticky;
   top: 0;
@@ -139,8 +147,17 @@ h2 {
 
 .nav-list a:hover,
 .nav-list a[aria-current="page"] {
-  background: var(--accent);
-  color: #fff;
+  background: linear-gradient(145deg, rgba(2, 2, 247, 0.3) 0%, rgba(15, 15, 17, 0.18) 42%, rgba(1, 1, 2, 0.115) 100%);
+  backdrop-filter: blur(100px) saturate(150%) brightness(50%);
+  -webkit-backdrop-filter: blur(3px) saturate(150%) brightness(50%);
+  border-radius: 26px;
+  border: 1px solid rgba(6, 6, 7, 0.3);
+  box-shadow: 0 20px 40px -16px rgba(8, 7, 7, 0.18);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 /* ---------- 5. Grille de films (index.html + search.html) ---------- */
@@ -262,8 +279,8 @@ h2 {
 
 .search-bar input[type="search"]:focus {
   border-color: var(--accent);
-  outline: none; /* remplacé par la bordure rouge + ombre ci-dessous */
-  box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.35);
+  outline: none; 
+  box-shadow: 0 0 0 3px rgba(6, 51, 105, 0.35);
 }
 
 /* Messages : "Aucun résultat", "Chargement…", erreur */
@@ -360,8 +377,13 @@ h2 {
   padding: 1.5rem var(--gap);
   background: var(--surface);
   color: var(--text-muted);
-  text-align: center;
   font-size: 0.9rem;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 /* ==========================================================
@@ -424,3 +446,5 @@ h2 {
     grid-template-columns: repeat(5, 1fr);
   }
 }
+
+

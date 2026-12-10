@@ -3,9 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Rechercher </title>
+ <title>Recherche – Cinéma</title>
+  <link rel="stylesheet" href="display/style.css">
+  <link rel="icon" type="image/png" href="display/logo_ablis.png">
 </head>
 <body>
-    
+  <a class="sr-only" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="container">
+ <a class="logo" href="index.html"><img src="display\logo_ablis.png" alt="imag" width="100px" height="100px"></img></a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="search.html" aria-current="page">Recherche</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <h1 class="page-title">Rechercher un film</h1>
+
+    <form id="search-form" class="search-bar" role="search">
+      <label class="sr-only" for="search-input">Titre du film</label>
+      <input id="search-input" type="search" placeholder="Tape un titre (en anglais)…"
+             autocomplete="off" autofocus>
+    </form>
+
+    <p id="status" class="search-status" aria-live="polite"></p>
+    <ul id="movies-grid" class="movies-grid"></ul>
+    <div class="load-more">
+      <button id="load-more" class="btn" type="button" hidden>Charger plus de résultats</button>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="foot">
+      <title1><strong> Contact:</strong>  </title1>
+        tel:<a href="01 30 46 06 06"> 01 30 46 06 06 </a>
+        adr:<a href="78660 Ablis"> 78660 Ablis </a>
+        mail:<a href="mairie@ablis.fr"> mairie@ablis.fr </a>
+    </div>
+    <div class="foot">
+       <title2> <strong> Résaux: </strong> </title2>
+      <a href="https://www.facebook.com/VilleAblis/"><img src="display\facebook.png" alt="logofaceb" width="25px" height="25px"></a>      
+      <a href="https://www.instagram.com/ville_ablis/"><img src="display\instagram.png" alt="logoinsta" width="25px" height="25px"></a>
+    </div>
+  </footer>
+  <script type="module" src="config_js/search.js"></script>
 </body>
 </html>

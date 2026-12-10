@@ -1,7 +1,6 @@
 
-
 ## explication
-Ce projet est un site web permettant aux clients de visualiser (rechercher, voir les horaires, disponibilité (places), la distribution voir la filmographie des acteurs , resumé/synthèse) les films disponibles au cinéma d'un petit village fictif (argon)
+Ce projet est un site web permettant aux clients de visualiser (rechercher, voir les horaires, disponibilité (places), la distribution, la filmographie des acteurs, resumé/synthèse) les films disponibles au cinéma d'un petit village fictif (Ablis)
 
 j'ai utiliser l'extension Live Server de VS CODE pour que le site tourne depuis une adresse ip local sur mon réseau wifi durant le développement du site.
 On peut cependant aussi utiliser Node.js et npm mais il faut les installer sur son PC (voir ## prérequis). Le fichier package.json de mon projet déclare le programme serve comme dépendance et définit le script npm start. Quand je lance npm start, serve démarre un serveur HTTP local qui envoie mes fichiers HTML, CSS et JS au navigateur à chaque requête.
@@ -27,21 +26,22 @@ Le script `npm start` lance `serve`, qui envoie les fichiers du dossier
 Clic droit sur `site/index.html`, puis « Open with Live Server ».
 C'est la méthode utilisée pendant le développement : elle permet aussi de tester sur un téléphone connecté au même réseau Wi-Fi.
 
-## diagrame du dossier
-README.md
-.git 
-package.json           
-site/
-  index.html
-  search.html
-  movie.html
-  css/
-    style.css        (commun : menu, cartes, boutons, responsive)
-  js/
-    api.js           (partagé : clé API + fonctions fetch OMDb)
-    carte.js    (partagé : carte du film d'option (affiche, titre, lien api, avis du film))
-    index.js
-    search.js
-    movie.js
+## diagrame du projet
+
+- README.md
+- .git 
+- package.json           
+-  site/
+       - index.html
+       - search.html
+       - movie.html
+       - css/
+            - style.css (commun : menu, cartes, boutons responsive)
+       - js/
+            - api.js (p: clé API + fonctions fetch OMDb)
+            - carte.js (p: carte du film (affiche, titre, lien api, avis du film))
+            - index.js
+            - search.js
+            - movie.js
 
  

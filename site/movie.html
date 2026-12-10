@@ -3,9 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> infos sur le film </title>
+  <title>Détails du film – Cinéma</title>
+  <link rel="stylesheet" href="display/style.css">
+  <link rel="icon" type="image/png" href="display/logo_ablis.png">
 </head>
 <body>
-    
+  <a class="sr-only" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="container">
+ <a class="logo" href="index.html"><img src="display\logo_ablis.png" alt="imag" width="100px" height="100px"></img></a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="search.html">Recherche</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <p id="status" class="search-status" aria-live="polite"></p>
+
+    <article id="movie" class="movie-detail" hidden>
+      <img id="movie-poster" class="movie-detail__poster" src="" alt="">
+      <div class="movie-detail__info">
+        <h1 id="movie-title"></h1>
+        <ul id="movie-genres" class="genres" aria-label="Genres"></ul>
+        <p id="movie-plot" class="movie-detail__plot"></p>
+
+        <dl class="movie-meta">
+          <div>
+            <dt>Acteurs</dt>
+            <dd id="movie-actors"></dd>
+          </div>
+          <div>
+            <dt>Note IMDb</dt>
+            <dd><span id="movie-rating" class="rating"></span></dd>
+          </div>
+          <div>
+            <dt>Sortie DVD</dt>
+            <dd id="movie-dvd"></dd>
+          </div>
+        </dl>
+
+        <a class="back-link" href="javascript:history.back()">← Retour</a>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="foot">
+      <title1><strong> Contact:</strong>  </title1>
+        tel:<a href="01 30 46 06 06"> 01 30 46 06 06 </a>
+        adr:<a href="78660 Ablis"> 78660 Ablis </a>
+        mail:<a href="mairie@ablis.fr"> mairie@ablis.fr </a>
+    </div>
+    <div class="foot">
+       <title2> <strong> Résaux: </strong> </title2>
+      <a href="https://www.facebook.com/VilleAblis/"><img src="display\facebook.png" alt="logofaceb" width="25px" height="25px"></a>      
+      <a href="https://www.instagram.com/ville_ablis/"><img src="display\instagram.png" alt="logoinsta" width="25px" height="25px"></a>
+    </div>
+  </footer>
+  <script type="module" src="config_js/movie.js"></script>
 </body>
 </html>
