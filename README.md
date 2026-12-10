@@ -43,5 +43,3 @@ C'est la méthode utilisée pendant le développement : elle permet aussi de tes
             - index.js
             - search.js
             - movie.js
-
- 
