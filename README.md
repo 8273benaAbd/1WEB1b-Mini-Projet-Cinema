@@ -1,6 +1,6 @@
 lien github : https://github.com/8273benaAbd/1WEB1b-Mini-Projet-Cinema.git
 ## explication
-Ce projet est un site web permettant aux clients de visualiser (rechercher, voir les horaires, disponibilité (places), la distribution, la filmographie des acteurs, resumé/synthèse) les films disponibles au cinéma d'un petit village fictif (Ablis)
+Ce projet est un site web permettant aux clients de visualiser (rechercher, voir les horaires, disponibilité (places), la distribution, la filmographie des acteurs, resumé/synthèse) les films disponibles au cinéma d'un petit village réel (78660 Ablis).
 
 j'ai utiliser l'extension Live Server de VS CODE pour que le site tourne depuis une adresse ip local sur mon réseau wifi durant le développement du site.
 On peut cependant aussi utiliser Node.js et npm mais il faut les installer sur son PC (voir ## prérequis). Le fichier package.json de mon projet déclare le programme serve comme dépendance et définit le script npm start. Quand je lance npm start, serve démarre un serveur HTTP local qui envoie mes fichiers HTML, CSS et JS au navigateur à chaque requête.
