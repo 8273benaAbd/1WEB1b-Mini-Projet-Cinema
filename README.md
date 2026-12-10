@@ -1,4 +1,4 @@
-
+lien github : https://github.com/8273benaAbd/1WEB1b-Mini-Projet-Cinema.git
 ## explication
 Ce projet est un site web permettant aux clients de visualiser (rechercher, voir les horaires, disponibilité (places), la distribution, la filmographie des acteurs, resumé/synthèse) les films disponibles au cinéma d'un petit village fictif (Ablis)
 
