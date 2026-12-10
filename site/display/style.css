@@ -1,17 +1,14 @@
-/* ==========================================================
-   Mini-Projet Cinéma — style.css (partagé par les 3 pages)
-   Mobile-first : le style de base = mobile, puis @media (min-width)
-   ========================================================== */
 
 /* ---------- 1. Variables ---------- */
 :root {
-  --bg: #000000;
-  --surface: #1b1919;
-  --surface-2: #1a1818;
+  --surface: #121212;
+  --surface-2: #1d20b5;
   --text: #fdfdff;
-  --text-muted: #ffffff;
-  --accent: #626479f0;
-  --accent-hover: #0800ff;
+  --text-muted: #b1a3a3;
+  --accent: #60a5fa;
+  --degrader: linear-gradient(90deg, rgb(0, 85, 255) 0%, rgba(0, 0, 0, 0) 42%, rgb(0, 0, 0) 100%);
+  --accent-hover: #93c5fd;
+  --transpar : blur(1px) saturate(20%) brightness(30%);
   --radius: 12px;
   --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   --gap: 1rem;
@@ -28,7 +25,7 @@
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
+  background: #000000;
   color: var(--text);
   line-height: 1.6;
 }
@@ -89,25 +86,20 @@ h2 {
 }
 
 .page-title {
-	color: #044774;
-	padding: 8px 0px 4px 2px;
   margin: 1.5rem 0 1rem;
-  font-size: 1.6rem;
 }
 
 /* ---------- 4. En-tête + menu (index.html, présent sur toutes les pages) ---------- */
 .site-header {
-  background: linear-gradient(145deg, rgba(7, 88, 252, 0.836) 0%, rgba(0, 0, 0, 0) 42%, rgb(0, 0, 0) 100%);
-  backdrop-filter: blur(3px) saturate(100%) brightness(30%);
-  -webkit-backdrop-filter: blur(3px) saturate(100%) brightness(30%);
-  border-radius: 26px;
-  border: 1px solid rgba(6, 6, 7, 0.3);
+  background: var(--degrader);
+  backdrop-filter: var(--transpar);
+  -webkit-backdrop-filter: var(--transpar);
   box-shadow: var(--shadow);
   overflow: hidden;
   position: sticky;
   top: 0;
   z-index: 10;
-  padding: 10px 20px; /* Ajoute un peu d'air à l'intérieur */
+  padding: 10px 20px; /* Ajoute 1 gap l'intérieur */
 }
 
 .site-header .container {
@@ -117,13 +109,13 @@ h2 {
   width: 100%;
 }
 
-.nav-list {
-  display: flex;
-  align-items: center;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  justify-self: start; /* Colle la loupe tout à gauche */
+.nav-start {
+  justify-self: start;
+}
+
+.nav-end {
+  justify-self: end;
+  font-weight: 600;
 }
 
 .logo {
@@ -135,12 +127,6 @@ h2 {
   color: var(--text);
   text-decoration: none;
 }
-
-.logo img,
-.nav-list img {
-  display: block; /* Évite le petit décalage blanc sous les images */
-}
-
 
 /* ---------- 5. Grille de films (index.html + search.html) ---------- */
 .movies-grid {
@@ -162,9 +148,10 @@ h2 {
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.movie-card:hover {
+.movie-card:hover,
+.btn:hover:not(:disabled) {
   transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(6, 70, 246, 0.5);
+  box-shadow: 0 10px 24px rgb(0, 68, 255);
 }
 
 .movie-card img {
@@ -181,8 +168,8 @@ h2 {
   gap: 0.5rem;
   padding: 0.75rem;
   background: linear-gradient(145deg, rgba(9, 22, 49, 0.836) 0%, rgba(0, 0, 0, 0) 42%, rgb(0, 0, 0) 100%);
-  border: 1px solid rgba(35, 36, 46, 0.3);
-  box-shadow: 0 20px 40px -16px rgba(8, 7, 7, 0.18);
+  backdrop-filter: var(--transpar);
+  -webkit-backdrop-filter: var(--transpar);
   overflow: hidden;
   box-shadow: var(--shadow);
 }
@@ -211,37 +198,21 @@ h2 {
 
 /* ---------- 6. Boutons ("Charger plus", etc.) ---------- */
 .btn {
-  display: inline-block;
-  padding: 0.75rem 1.5rem;
-  background: linear-gradient(145deg, rgba(6, 6, 6, 0.836) 0%, rgba(0, 0, 0, 0) 42%, rgb(0, 0, 0) 100%);
-  border: 1px solid rgba(35, 36, 46, 0.3);
-  box-shadow: 0 20px 40px -16px rgba(8, 7, 7, 0.18);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  color: #ffffff;
+  padding: 0.8rem 2.5rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--degrader);
+  color: var(--text);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, transform 0.1s;
-  
-}
-
-.btn:hover {
-  background: var(--accent-hover);
-  background: linear-gradient(145deg, rgba(0, 81, 255, 0.836) 0%, rgba(0, 0, 0, 0) 42%, rgb(0, 0, 0) 100%);
-  border: 1px solid rgba(21, 21, 23, 0.3);
-  box-shadow: 0 20px 40px -16px rgba(8, 7, 7, 0.18);
-  overflow: hidden;
   box-shadow: var(--shadow);
-}
-
-.btn:active {
-  transform: scale(0.97);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .btn:disabled {
   opacity: 0.5;
-  cursor: not-allowed;
+  cursor: wait;
 }
 
 .load-more {
@@ -260,22 +231,19 @@ h2 {
   flex: 1;
   width: 100%;
   padding: 0.9rem 1.2rem;
-  border: 2px solid var(--surface-2);
+  border: 2px solid var(--surface);
   border-radius: 999px;
   background: var(--surface);
   color: var(--text);
   font-size: 1.1rem;
   transition: border-color 0.2s;
 }
-
 .search-bar input[type="search"]::placeholder {
   color: var(--text-muted);
 }
 
 .search-bar input[type="search"]:focus {
   border-color: var(--accent);
-  outline: none; 
-  box-shadow: 0 0 0 3px rgba(6, 51, 105, 0.35);
 }
 
 /* Messages : "Aucun résultat", "Chargement…", erreur */
@@ -287,7 +255,7 @@ h2 {
 }
 
 .search-status.is-error {
-  color: #ff6b6b;
+  color: #ff0000;
 }
 
 /* ---------- 8. Fiche d'un film (movie.html) ---------- */
@@ -313,7 +281,7 @@ h2 {
 
 .movie-detail__plot {
   margin: 1rem 0;
-  max-width: 65ch; /* largeur de lecture confortable */
+  max-width: 65ch; 
 }
 
 /* Genres sous forme de "pastilles" */
@@ -329,7 +297,7 @@ h2 {
 .genres li {
   padding: 0.25rem 0.75rem;
   border-radius: 999px;
-  background: var(--surface-2);
+  background: var(--surface);
   font-size: 0.85rem;
 }
 
@@ -356,7 +324,7 @@ h2 {
   display: inline-block;
   padding: 0.2rem 0.6rem;
   border-radius: 6px;
-  background: #ffdc5c;
+  background: #ffe100;
   color: #000;
   font-weight: 700;
 }
@@ -366,17 +334,42 @@ h2 {
   margin-top: 1rem;
 }
 
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 600px;
+}
+
+.review-form input,
+.review-form textarea {
+  padding: 0.75rem;
+  border: 2px solid var(--surface-2);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.socials {
+  display: flex;
+  gap: 1rem;
+}
+
+a.sr-only:focus {
+  width: auto;
+  height: auto;
+  clip: auto;
+  z-index: 20;
+}
+
 /* ---------- 9. Pied de page ---------- */
 .site-footer {
   margin-top: 2rem;
   padding: 1.5rem var(--gap);
-  background: var(--surface);
   color: var(--text-muted);
   font-size: 0.9rem;
-  background: linear-gradient(145deg, rgb(0, 85, 255) 0%, rgba(0, 0, 0, 0) 42%, rgb(11, 11, 12) 100%);
-  border: 1px solid rgba(6, 6, 7, 0.3);
-  box-shadow: 0 20px 40px -16px rgba(8, 7, 7, 0.18);
-  overflow: hidden;
+  background: #0c0c0c;
   box-shadow: var(--shadow);
 }
 
@@ -431,11 +424,6 @@ h2 {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .site-header .container {
-    flex-direction: row;
-    justify-content: space-between;
-  }
-
   .movie-meta {
     grid-template-columns: 1fr 1fr;
   }
@@ -483,5 +471,3 @@ h2 {
     grid-template-columns: repeat(5, 1fr);
   }
 }
-
-

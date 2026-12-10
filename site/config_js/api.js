@@ -1,5 +1,5 @@
-// api.js : tout ce qui parle à l'API OMDb (partagé par les 3 pages)
-const API_KEY = "e3077daa"; // <- remplace par la clé reçue par email
+// ici c'est le partie qui parle à l'API OMDb 
+const API_KEY = "e3077daa"; 
 const BASE_URL = "https://www.omdbapi.com/";
 
 async function request(params) {

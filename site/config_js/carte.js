@@ -2,7 +2,7 @@
 
 // Image de remplacement si l'affiche n'existe pas ("N/A" dans OMDb)
 // Ajustez le chemin selon l'emplacement de votre fichier JS par rapport au dossier display
-export const NO_POSTER = "/display/not_found.png"; 
+export const NO_POSTER = "display/not_found.png"; 
 
 export function getPoster(movie) {
   return movie.Poster && movie.Poster !== "N/A" ? movie.Poster : NO_POSTER;
